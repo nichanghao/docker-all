@@ -1,0 +1,30 @@
+version: "5.0"
+name: compose-spark
+services:
+  spark-master:
+    image: bitnami/spark:3.5
+    environment:
+      - SPARK_MODE=master
+    user: "root:root"
+    ports:
+      - '8080:8080'
+      - '7077:7077'
+    container_name: spark-master
+    networks:
+      - compose-base_common-net
+
+  spark-worker:
+    image: bitnami/spark:3.5
+    depends_on:
+      - spark-master
+    container_name: spark-worker
+    user: "root:root"
+    networks:
+      - compose-base_common-net
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+
+networks:
+  compose-base_common-net:
+    external: true

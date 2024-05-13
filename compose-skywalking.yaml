@@ -1,0 +1,27 @@
+version: "5.0"
+name: compose-skywalking
+services:
+  skywalking:
+    image: apache/skywalking-oap-server:9.6.0
+    container_name: skywalking
+    ports:
+      - "11800:11800" # agent 上报数据的端口，这是 gRPC 端口
+      - "12800:12800" # ui 读取数据的端口， 这是 http 端口
+    networks:
+      - compose-base_common-net
+
+  skywalking-ui:
+    image: apache/skywalking-ui:9.6.0
+    container_name: skywalking-ui
+    ports:
+      - "18082:8080"
+    environment:
+      - SW_OAP_ADDRESS=http://skywalking:12800
+    depends_on:
+      - skywalking
+    networks:
+      - compose-base_common-net
+
+networks:
+  compose-base_common-net:
+    external: true

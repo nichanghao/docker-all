@@ -1,0 +1,40 @@
+version: "5.0"
+name: compose-base
+services:
+  zookeeper:
+    image: zookeeper:3.7.2
+    container_name: zookeeper
+    networks:
+      - common-net
+    ports:
+      - "2181:2181"
+
+  mysql:
+    image: mysql:8.2.0
+    ports:
+      - "3306:3306"
+    container_name: mysql
+    networks:
+      - common-net
+    environment:
+      MYSQL_ROOT_PASSWORD: Wework@Time8zRt
+      TZ: Asia/Shanghai
+    command:
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+
+  redis:
+    image: redis:7.2.4
+    ports:
+      - "6379:6379"
+    container_name: redis
+    networks:
+      - common-net
+    volumes:
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf
+
+
+networks:
+  common-net:
+    driver: bridge
