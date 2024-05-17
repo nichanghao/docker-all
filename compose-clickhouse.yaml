@@ -1,0 +1,31 @@
+version: "5.0"
+name: compose-clickhouse
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:23.8.14.6
+    ports:
+      - "8123:8123"  # ClickHouse HTTP端口
+      - "9000:9000"  # ClickHouse客户端端口
+#    - "9009:9009"  # ClickHouse TCP端口
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - compose-base_common-net
+    environment:
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=default
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse/
+      - ./clickhouse/config.xml:/etc/clickhouse-server/config.xml
+
+
+networks:
+  compose-base_common-net:
+    external: true
+
+
+volumes:
+  clickhouse_data:
+    driver: local

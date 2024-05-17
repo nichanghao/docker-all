@@ -24,9 +24,8 @@ logs/
 *.swp
 
 # ios
-.DS_Store
+*.DS_Store
 
-.log
 
 
 
