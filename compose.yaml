@@ -17,7 +17,7 @@ services:
     networks:
       - common-net
     environment:
-      MYSQL_ROOT_PASSWORD: Wework@Time8zRt
+      MYSQL_ROOT_PASSWORD: root
       TZ: Asia/Shanghai
     command:
       --character-set-server=utf8mb4
