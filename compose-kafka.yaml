@@ -1,11 +1,10 @@
-version: "5.0"
 name: compose-kafka
 services:
   kafka:
     image: bitnami/kafka:3.5
     container_name: kafka
     networks:
-      - compose-base_common-net
+      - bridge-net
     ports:
       - "9004:9004"
     environment:
@@ -21,7 +20,7 @@ services:
     image: provectuslabs/kafka-ui:master
     container_name: kafka-ui
     networks:
-      - compose-base_common-net
+      - bridge-net
     ports:
       - "18081:8080"
     environment:
@@ -30,5 +29,5 @@ services:
       - kafka
 
 networks:
-  compose-base_common-net:
-    external: true
+  bridge-net:
+    driver: bridge

@@ -1,10 +1,25 @@
 # docker-all
 
-#### 介绍
+### 介绍
 
 使用 docker 快速搭建各种中间件环境。
 
-#### 使用说明
+### 使用说明
+
+#### 国内dokcer源配置
+
+```json
+{
+    "registry-mirrors": [
+        "https://docker.m.daocloud.io",
+        "https://dockerhub.icu",
+        "https://docker.anyhub.us.kg",
+        "https://docker.1panel.live"
+    ]
+}
+```
+
+#### 使用命令
 
 ```shell
 # 启动 redis
@@ -15,7 +30,7 @@ docker compose -f compose-clickhouse.yaml up -d
 docker compose down
 ```
 
-#### 参与贡献
+### 参与贡献
 
 1. Fork 本仓库
 2. 新建 Feat_xxx 分支

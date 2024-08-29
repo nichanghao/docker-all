@@ -1,0 +1,9 @@
+name: compose-prometheus
+services:
+  prometheus:
+    image: bitnami/prometheus:2.44.0
+    container_name: prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/opt/bitnami/prometheus/conf/prometheus.yml
+    ports:
+      - "9090:9090"

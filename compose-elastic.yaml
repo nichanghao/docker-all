@@ -1,4 +1,3 @@
-version: "5.0"
 name: compose-elastic
 # https://www.elastic.co/cn/blog/getting-started-with-the-elastic-stack-and-docker-compose
 services:

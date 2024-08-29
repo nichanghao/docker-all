@@ -1,4 +1,3 @@
-version: "5.0"
 name: compose-clickhouse
 services:
   clickhouse:
@@ -11,8 +10,6 @@ services:
       nofile:
         soft: 262144
         hard: 262144
-    networks:
-      - compose-base_common-net
     environment:
       - CLICKHOUSE_USER=default
       - CLICKHOUSE_PASSWORD=default
@@ -20,10 +17,6 @@ services:
       - clickhouse_data:/var/lib/clickhouse/
       - ./clickhouse/config.xml:/etc/clickhouse-server/config.xml
 
-
-networks:
-  compose-base_common-net:
-    external: true
 
 
 volumes:

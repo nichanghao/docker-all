@@ -1,0 +1,7 @@
+name: compose-grafana
+services:
+  grafana:
+    image: grafana/grafana:9.5.2
+    container_name: grafana
+    ports:
+      - "3000:3000"

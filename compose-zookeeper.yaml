@@ -1,0 +1,7 @@
+name: compose-zookeeper
+services:
+  zookeeper:
+    image: zookeeper:3.7.2
+    hostname: zookeeper
+    ports:
+      - "2181:2181"

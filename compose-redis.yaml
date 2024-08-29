@@ -1,0 +1,16 @@
+name: compose-redis
+services:
+  redis:
+    image: redis:7.2.4
+    ports:
+      - "6379:6379"
+    hostname: redis
+    volumes:
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
+      - redis_data:/data
+    command: redis-server /usr/local/etc/redis/redis.conf
+
+
+volumes:
+  redis_data:
+    driver: local
