@@ -14,6 +14,8 @@ services:
     ports:
       - "3306:3306"
     container_name: mysql
+    volumes:
+      - mysql_data:/var/lib/mysql
     networks:
       - common-net
     environment:
@@ -32,7 +34,15 @@ services:
       - common-net
     volumes:
       - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
+      - redis_data:/data
     command: redis-server /usr/local/etc/redis/redis.conf
+
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
 
 
 networks:
