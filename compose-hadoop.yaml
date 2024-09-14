@@ -12,7 +12,9 @@ services:
       - ./hadoop/config
     privileged: true
     environment:
-      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+      - ENSURE_NAMENODE_DIR=/tmp/hadoop-root/dfs/name
+      - HADOOP_HOME=/opt/hadoop
+
 
   datanode:
     image: apache/hadoop:3.3.6
@@ -22,6 +24,8 @@ services:
     env_file:
       - ./hadoop/config
     privileged: true
+    environment:
+      - HADOOP_HOME=/opt/hadoop
     ports:
       - "9864:9864" # web ui 端口
       - "9866:9866" # rpc 端口
@@ -37,6 +41,8 @@ services:
 #      - "8031:8031" # yarn.resourcemanager.resource-tracker.address的地址
       - "8032:8032" # 客户端通信端口
 #      - "8033:8033" # yarn.resourcemanager.admin.address的地址
+    environment:
+      - HADOOP_HOME=/opt/hadoop
     env_file:
       - ./hadoop/config
 
@@ -44,6 +50,8 @@ services:
     image: apache/hadoop:3.3.6
     command: [ "yarn", "nodemanager" ]
     user: "root:root"
+    environment:
+      - HADOOP_HOME=/opt/hadoop
     env_file:
       - ./hadoop/config
     ports:
