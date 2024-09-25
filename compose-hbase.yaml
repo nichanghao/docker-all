@@ -9,16 +9,12 @@ services:
     ports:
       - "16000:16000"  # Master API
       - "16010:16010"  # HBase Web UI
-      - "2181:2181"    # Zookeeper
+#      - "2181:2181"    # Zookeeper
       - "16020:16020"  # RegionServer API
       - "16030:16030"  # RegionServer Web UI
     volumes:
-      - hbase-data:/data
-    networks:
-      - hbase-net
-
-networks:
-  hbase-net:
+      - hbase_data:/hbase-data
 
 volumes:
-  hbase-data:
+  hbase_data:
+    name: hbase_data

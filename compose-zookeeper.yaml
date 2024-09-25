@@ -1,7 +1,23 @@
 name: compose-zookeeper
 services:
+  # https://hub.docker.com/_/zookeeper
   zookeeper:
     image: zookeeper:3.7.2
     hostname: zookeeper
+    volumes:
+      - zookeeper_data:/data  # 快照日志（内存数据）
+      - zookeeper_data_log:/datalog  # 事务日志
+      - zookeeper_logs:/logs  # 操作日志
     ports:
       - "2181:2181"
+
+volumes:
+  zookeeper_data:
+    driver: local
+    name: zookeeper_data
+  zookeeper_data_log:
+    driver: local
+    name: zookeeper_data_log
+  zookeeper_logs:
+    driver: local
+    name: zookeeper_logs

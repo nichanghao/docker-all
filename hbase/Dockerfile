@@ -39,6 +39,10 @@ VOLUME /hbase-data
 
 COPY entrypoint.sh /
 
+# Stargate  8080  / 8085
+# Thrift    9090  / 9095
+# HMaster   16000 / 16010
+# RS        16201 / 16301
 EXPOSE 2181 8080 8085 9090 9095 16000 16010 16030 16201 16301
 
 ENTRYPOINT ["/entrypoint.sh"]

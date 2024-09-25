@@ -14,3 +14,4 @@ services:
 volumes:
   redis_data:
     driver: local
+    name: redis_data
