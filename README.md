@@ -22,6 +22,8 @@
 #### 使用命令
 
 ```shell
+# 创建 docker 网络
+docker network create -d bridge bridge_net
 # 启动 redis
 docker compose up -d redis
 # 指定文件启动

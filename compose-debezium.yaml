@@ -1,0 +1,23 @@
+include:
+  - compose.yaml
+name: compose-debezium
+services:
+  # https://debezium.io/documentation/reference/stable/connectors/mysql.html#mysql-deploying-a-connector
+  debezium-connect:
+    image: debezium/connect:2.7
+    ports:
+      - '8083:8083'
+    networks:
+      - bridge_net
+    environment:
+      - BOOTSTRAP_SERVERS=kafka:9092
+      - GROUP_ID=1
+      - CONFIG_STORAGE_TOPIC=my-connect-configs
+      - OFFSET_STORAGE_TOPIC=my-connect-offsets
+      - STATUS_STORAGE_TOPIC=my-connect-status
+      - KEY_CONVERTER=org.apache.kafka.connect.json.JsonConverter
+      - VALUE_CONVERTER=org.apache.kafka.connect.json.JsonConverter
+      - CONFIG_STORAGE_REPLICATION_FACTOR=1
+      - OFFSET_STORAGE_REPLICATION_FACTOR=1
+      - STATUS_STORAGE_REPLICATION_FACTOR=1
+      - PLUGIN_PATH=/kafka/connect

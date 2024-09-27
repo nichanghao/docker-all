@@ -1,0 +1,6 @@
+# docker network create -d bridge bridge_net
+networks:
+  bridge_net:
+    driver: bridge
+    name: bridge_net
+    external: true

@@ -2,9 +2,9 @@
 # https://help.github.com/articles/dealing-with-line-endings/
 #
 # Linux start script should use lf
-*.sh    text eol=lf
-/elastic/kibana     text eol=lf
-
+*.sh text eol=lf
+/elastic/kibana text eol=lf
+/mysql/mysql.cnf text eol=lf
 # These are Windows script files and should use crlf
 # *.bat           text eol=crlf
 
