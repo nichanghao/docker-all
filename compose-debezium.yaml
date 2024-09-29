@@ -7,17 +7,32 @@ services:
     image: debezium/connect:2.7
     ports:
       - '8083:8083'
+    volumes:
+      - debezium_kafka_config:/kafka/config
+      - debezium_kafka_data:/kafka/data
+      - debezium_kafka_logs:/kafka/logs
     networks:
       - bridge_net
     environment:
       - BOOTSTRAP_SERVERS=kafka:9092
       - GROUP_ID=1
-      - CONFIG_STORAGE_TOPIC=my-connect-configs
-      - OFFSET_STORAGE_TOPIC=my-connect-offsets
-      - STATUS_STORAGE_TOPIC=my-connect-status
+      - CONFIG_STORAGE_TOPIC=debezium-connect-configs
+      - OFFSET_STORAGE_TOPIC=debezium-connect-offsets
+      - STATUS_STORAGE_TOPIC=debezium-connect-status
       - KEY_CONVERTER=org.apache.kafka.connect.json.JsonConverter
       - VALUE_CONVERTER=org.apache.kafka.connect.json.JsonConverter
       - CONFIG_STORAGE_REPLICATION_FACTOR=1
       - OFFSET_STORAGE_REPLICATION_FACTOR=1
       - STATUS_STORAGE_REPLICATION_FACTOR=1
       - PLUGIN_PATH=/kafka/connect
+
+volumes:
+  debezium_kafka_config:
+    driver: local
+    name: debezium_kafka_config
+  debezium_kafka_data:
+    driver: local
+    name: debezium_kafka_data
+  debezium_kafka_logs:
+    driver: local
+    name: debezium_kafka_logs

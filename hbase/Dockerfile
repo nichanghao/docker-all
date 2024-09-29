@@ -6,7 +6,7 @@ FROM ubuntu:focal
 #deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/ focal-security main restricted universe multiverse
 #EOF
 
-ARG HBASE_VERSION=2.4.18
+ARG HBASE_VERSION
 ARG JAVA_HOME=/usr/lib/jvm/javahome
 
 RUN apt-get update

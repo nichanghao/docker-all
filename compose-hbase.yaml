@@ -2,6 +2,11 @@ name: compose-hbase
 services:
   hbase:
     image: nichanghao/hbase:2.4.18
+    build:
+      context: ./hbase
+      dockerfile: Dockerfile
+      args:
+        HBASE_VERSION: 2.4.18
     hostname: hbase
     environment:
       - HBASE_HEAPSIZE=1G
@@ -9,7 +14,7 @@ services:
     ports:
       - "16000:16000"  # Master API
       - "16010:16010"  # HBase Web UI
-#      - "2181:2181"    # Zookeeper
+      - "2181:2181"    # Zookeeper
       - "16020:16020"  # RegionServer API
       - "16030:16030"  # RegionServer Web UI
     volumes:
