@@ -1,3 +1,5 @@
+include:
+  - compose.yaml
 name: compose-hbase
 services:
   hbase:
@@ -8,18 +10,13 @@ services:
       args:
         HBASE_VERSION: 2.4.18
     hostname: hbase
-    environment:
-      - HBASE_HEAPSIZE=1G
-      - HBASE_MANAGES_ZK=true  # HBase 自带的 Zookeeper
+    networks:
+      - bridge_net
     ports:
       - "16000:16000"  # Master API
       - "16010:16010"  # HBase Web UI
-      - "2181:2181"    # Zookeeper
+      - "2181:2181"    # Zookeeper PORT
       - "16020:16020"  # RegionServer API
       - "16030:16030"  # RegionServer Web UI
     volumes:
-      - hbase_data:/hbase-data
-
-volumes:
-  hbase_data:
-    name: hbase_data
+      - ./hbase/conf/hbase-site.xml:/hbase/conf/hbase-site.xml

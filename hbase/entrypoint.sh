@@ -42,6 +42,12 @@ start_master(){
     echo
 }
 
+start_standalone(){
+    echo "Starting HBase Standalone..."
+    "$HBASE_HOME/bin/start-hbase.sh"
+    echo
+}
+
 start_regionserver(){
     echo "Starting HBase RegionServer..."
     # HBase versions < 1.0 fail to start RegionServer without SSH being installed
@@ -128,10 +134,13 @@ if [ -n "$*" ]; then
         echo "usage:  must specify one of: master, regionserver, thrift, rest, shell, bash"
     fi
 else
-    sed -i 's/zookeeper:2181/localhost:2181/' "$HBASE_HOME/conf/hbase-site.xml"
-    start_master
-    start_stargate
-    start_thrift
+    # sed -i 's/zookeeper:2181/localhost:2181/' "$HBASE_HOME/conf/hbase-site.xml"
+    start_zookeeper
+    start_standalone
+#     start_master
+#     start_regionserver
+#     start_stargate
+#     start_thrift
     if [ -t 0 ]; then
         start_hbase_shell
     else
