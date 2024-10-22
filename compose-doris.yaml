@@ -1,0 +1,15 @@
+include:
+  - compose.yaml
+name: compose-doris
+services:
+  doris:
+    image: apache/doris:doris-all-in-one-2.1.0
+    ports:
+      - "8030:8030"   # Frontend service port
+      - "9030:9030"   # Backend service port
+      - "8040:8040"   # HTTP port
+    environment:
+      - FE_IP=127.0.0.1
+      - FE_PORT=8030
+    networks:
+      - bridge_net
