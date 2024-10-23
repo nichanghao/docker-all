@@ -1,0 +1,15 @@
+include:
+  - compose.yaml
+services:
+  # https://hub.docker.com/r/bladex/sentinel-dashboard
+  sentinel-dashboard:
+    image: bladex/sentinel-dashboard:1.8.7
+    environment:
+      - JVM_XMS=256m
+      - JVM_XMX=256m
+      - sentinel.dashboard.auth.username=sentinel
+      - sentinel.dashboard.auth.password=sentinel
+    ports:
+      - "8858:8858"
+    networks:
+      - bridge_net
