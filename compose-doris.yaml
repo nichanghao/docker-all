@@ -13,3 +13,7 @@ services:
       - FE_PORT=8030
     networks:
       - bridge_net
+    deploy:
+      resources:
+        limits:
+          memory: 2g

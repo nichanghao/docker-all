@@ -1,3 +1,4 @@
+name: compose-sentinel
 include:
   - compose.yaml
 services:
@@ -5,11 +6,15 @@ services:
   sentinel-dashboard:
     image: bladex/sentinel-dashboard:1.8.7
     environment:
-      - JVM_XMS=256m
-      - JVM_XMX=256m
-      - sentinel.dashboard.auth.username=sentinel
-      - sentinel.dashboard.auth.password=sentinel
+      - sentinel.dashboard.auth.username=root
+      - sentinel.dashboard.auth.password=root
     ports:
       - "8858:8858"
     networks:
       - bridge_net
+    # https://docs.docker.com/reference/compose-file/deploy/#resources
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.5"
