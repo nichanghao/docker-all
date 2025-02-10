@@ -2,4 +2,4 @@
 server-id=1
 log_bin=mysql-bin
 binlog_format=row
-binlog_expire_logs_seconds=864000
+binlog_expire_logs_seconds=3600
