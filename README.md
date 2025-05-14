@@ -11,10 +11,10 @@
 ```json
 {
     "registry-mirrors": [
-        "https://docker.m.daocloud.io",
-        "https://dockerhub.icu",
-        "https://docker.anyhub.us.kg",
-        "https://docker.1panel.live"
+      "https://docker.m.daocloud.io",
+      "https://docker.imgdb.de",
+      "https://docker-0.unsee.tech",
+      "https://docker.hlmirror.com"
     ]
 }
 ```
