@@ -10,8 +10,18 @@ services:
       - redis_data:/data
     command: redis-server /usr/local/etc/redis/redis.conf
 
+  redis-stack:
+    image: redis/redis-stack:7.2.0-v18
+    ports:
+      - "6379:6379"
+      - "8001:8001"
+    hostname: redis-stack
+    volumes:
+#      - ./redis/redis-stack.conf:/redis-stack.conf
+      - redis_stack_data:/data
 
 volumes:
   redis_data:
     driver: local
     name: redis_data
+  redis_stack_data:
